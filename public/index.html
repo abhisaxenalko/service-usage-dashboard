@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service health — morning check</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <h1>Service health</h1>
+      <p class="sub" id="subtitle">Loading…</p>
+    </div>
+    <form class="filters" id="filters" autocomplete="off">
+      <label>Service
+        <select id="f-service"><option value="">All services</option></select>
+      </label>
+      <label>From <input type="date" id="f-from"></label>
+      <label>To <input type="date" id="f-to"></label>
+      <label>Search <input type="search" id="f-q" placeholder="service or region"></label>
+      <button type="button" id="f-reset" class="ghost">Reset</button>
+    </form>
+  </header>
+
+  <section id="attention" class="attention" aria-live="polite"></section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Services</h2>
+      <p class="hint" id="window-note"></p>
+    </div>
+    <div class="table-wrap">
+      <table id="svc-table">
+        <thead>
+          <tr>
+            <th scope="col">Service</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="num">Requests / day</th>
+            <th scope="col" class="num">Error rate</th>
+            <th scope="col">Error rate, daily</th>
+            <th scope="col" class="num">p95 latency</th>
+            <th scope="col">p95, daily</th>
+            <th scope="col" class="num">Spend / day</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="detail">
+    <div class="card-head">
+      <h2 id="detail-title">Detail</h2>
+      <p class="hint">Shaded band = last 7 days. Gaps = no usable data that day.</p>
+    </div>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <section class="card">
+    <details id="dq">
+      <summary><h2>Data quality notes</h2> <span id="dq-count" class="hint"></span></summary>
+      <ul id="dq-list"></ul>
+    </details>
+  </section>
+
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
